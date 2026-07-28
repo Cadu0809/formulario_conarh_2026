@@ -36,16 +36,26 @@
 
   .card{
     background:
-      radial-gradient(700px 500px at 100% 0%, rgba(233,67,107,0.10), transparent 60%),
-      radial-gradient(600px 500px at 100% 100%, rgba(240,187,75,0.14), transparent 55%),
-      radial-gradient(600px 500px at 0% 100%, rgba(31,138,112,0.12), transparent 55%),
-      linear-gradient(150deg, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
+      linear-gradient(90deg, #FBEAD2 0%, #F7E9DC 45%, #F4F3EF 100%);
     max-width:420px;width:100%;
     border-radius:28px;
     box-shadow:0 24px 60px -20px rgba(32,30,27,0.18);
     overflow:hidden;
     position:relative;
     border:1px solid rgba(0,0,0,0.04);
+  }
+
+  .corner-deco{
+    position:absolute;
+    right:-10px;
+    bottom:0;
+    width:220px;
+    height:220px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><g fill='none' stroke-width='14' stroke-linecap='round' opacity='0.55'><path d='M60 170 C110 70,200 40,300 55' stroke='%23E8A98A'/><path d='M40 210 C100 110,210 85,300 100' stroke='%23E7D98A'/><path d='M55 260 C120 190,230 170,300 185' stroke='%238FC9BE'/></g></svg>");
+    background-size:contain;
+    background-repeat:no-repeat;
+    pointer-events:none;
+    z-index:-1;
   }
 
   .top-bar{
@@ -55,10 +65,11 @@
 
   .brand-row{
     display:flex;justify-content:center;padding:30px 32px 8px;
+    position:relative;z-index:1;
   }
   .brand-row img{height:48px;width:auto;object-fit:contain;}
 
-  .content{padding:8px 32px 32px;}
+  .content{padding:8px 32px 32px;position:relative;z-index:1;}
 
   .badge{
     display:inline-flex;align-items:center;gap:8px;
@@ -192,6 +203,7 @@
     </div>
 
     <div class="content">
+      <div class="corner-deco"></div>
 
       <div id="mainContent">
         <span class="badge"><span class="dot"></span>SORTEIO OFICIAL</span>
