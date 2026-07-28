@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concorra ao seu convite - CONARH 2026 | Grupo Asserth</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --bg-1:#FCF1E3;
+    --bg-2:#F7E8DC;
+    --bg-3:#EAF1E2;
+    --ink:#201E1B;
+    --muted:#6B6560;
+    --teal:#1F8A70;
+    --orange-1:#F6A01A;
+    --orange-2:#E85D04;
+    --gold:#F0BB4B;
+    --coral:#E9436B;
+    --purple:#6E2E93;
+    --card:#FFFFFF;
+    --footer-bg:#FBF6EC;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 750px at 100% 100%, rgba(233,67,107,0.16), transparent 60%),
+      radial-gradient(900px 700px at 100% 100%, rgba(240,187,75,0.14), transparent 45%),
+      radial-gradient(900px 700px at 0% 100%, rgba(31,138,112,0.14), transparent 55%),
+      radial-gradient(800px 600px at 0% 0%, rgba(246,160,26,0.10), transparent 55%),
+      linear-gradient(150deg, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
+    background-attachment:fixed;
+  }
+
+  .card{
+    background:var(--card);
+    max-width:420px;width:100%;
+    border-radius:28px;
+    box-shadow:0 24px 60px -20px rgba(32,30,27,0.25);
+    overflow:hidden;
+    position:relative;
+    border:1px solid rgba(0,0,0,0.04);
+  }
+
+  .top-bar{
+    height:6px;
+    background:linear-gradient(90deg, var(--coral), var(--purple), var(--gold));
+  }
+
+  .brand-row{
+    display:flex;justify-content:center;padding:30px 32px 8px;
+  }
+  .brand-row img{height:48px;width:auto;object-fit:contain;}
+
+  .content{padding:8px 32px 32px;}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#F2FBF8;color:var(--teal);
+    border:1px solid rgba(31,138,112,0.25);
+    font-size:11px;font-weight:700;letter-spacing:0.06em;
+    padding:6px 12px;border-radius:999px;
+    margin-bottom:16px;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);}
+
+  h1{
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:26px;
+    line-height:1.15;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  h1 span{
+    background:linear-gradient(90deg, var(--coral), var(--purple));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  p.lead{
+    font-size:14px;
+    color:var(--muted);
+    line-height:1.5;
+    margin:0 0 22px;
+  }
+
+  form{display:flex;flex-direction:column;gap:12px;}
+
+  input{
+    width:100%;
+    padding:13px 14px;
+    background:#FAFAF9;
+    border:1.5px solid #E7E4DF;
+    border-radius:14px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input::placeholder{color:#A6A099;}
+  input:focus{
+    border-color:var(--teal);
+    box-shadow:0 0 0 3px rgba(31,138,112,0.12);
+  }
+
+  .btn{
+    margin-top:6px;
+    width:100%;
+    border:none;
+    cursor:pointer;
+    padding:16px;
+    border-radius:16px;
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:14px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:#fff;
+    background:linear-gradient(135deg, var(--orange-1), var(--orange-2));
+    box-shadow:0 10px 24px -8px rgba(232,93,4,0.55);
+    transition:transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px -8px rgba(232,93,4,0.65);}
+  .btn:disabled{opacity:0.65;cursor:default;transform:none;}
+
+  .fine-print{
+    margin-top:14px;
+    font-size:11px;
+    color:#A6A099;
+    text-align:center;
+    line-height:1.4;
+  }
+
+  /* success state */
+  #responseMsg{display:none;text-align:center;padding:8px 4px 12px;}
+  #responseMsg .check{
+    width:64px;height:64px;border-radius:50%;
+    background:#F2FBF8;
+    display:flex;align-items:center;justify-content:center;
+    margin:6px auto 20px;
+  }
+  #responseMsg h2{
+    font-family:'Manrope',sans-serif;
+    font-weight:800;font-size:22px;
+    margin:0 0 10px;
+  }
+  #responseMsg p{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 4px;}
+  #responseMsg .loc{
+    margin-top:18px;padding:14px 16px;
+    background:#FAFAF9;border-radius:14px;
+    font-size:12.5px;color:var(--ink);text-align:left;line-height:1.6;
+  }
+  #responseMsg .loc b{display:block;font-size:11px;letter-spacing:.05em;color:var(--muted);margin-bottom:2px;text-transform:uppercase;}
+
+  .footer{
+    background:linear-gradient(160deg, #2B2A30, #201F24);
+    padding:32px 24px 30px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .footer img{height:90px;width:auto;object-fit:contain;}
+  .footer .footer-brand{
+    color:var(--gold);
+    font-weight:800;
+    font-family:'Manrope',sans-serif;
+    font-size:14px;
+    letter-spacing:0.01em;
+  }
+  .footer .loc-line{
+    color:#D9D4C9;font-size:11.5px;text-align:center;line-height:1.5;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="top-bar"></div>
+
+    <div class="brand-row">
+      <img src="https://www.grupoasserth.com.br/wp-content/uploads/2021/10/asserth.png" alt="Grupo Asserth">
+    </div>
+
+    <div class="content">
+
+      <div id="mainContent">
+        <span class="badge"><span class="dot"></span>SORTEIO OFICIAL</span>
+
+        <h1>Concorra ao seu <span>convite para o CONARH 2026</span></h1>
+        <p class="lead">
+          O maior congresso de Gestão de Pessoas da América Latina. Preencha seus dados e concorra a um convite de visitante, cortesia do Grupo Asserth.
+        </p>
+
+        <form id="prospeccaoForm">
+          <input type="text" id="name" placeholder="Nome Completo" required autocomplete="name">
+          <input type="text" id="company" placeholder="Empresa" required autocomplete="organization">
+          <input type="text" id="position" placeholder="Cargo" required autocomplete="organization-title">
+          <input type="tel" id="phone" placeholder="Celular / WhatsApp" required autocomplete="tel">
+          <input type="email" id="email" placeholder="E-mail" required autocomplete="email">
+
+          <button type="submit" id="btnEnviar" class="btn">Quero concorrer ao convite</button>
+        </form>
+
+        <p class="fine-print">O sorteio será realizado em 30/07/2026. Os contemplados serão avisados por e-mail ou WhatsApp com as orientações de acesso.</p>
+      </div>
+
+      <div id="responseMsg">
+        <div class="check">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M20 6L9 17l-5-5" stroke="#1F8A70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>Cadastro realizado!</h2>
+        <p>Boa sorte! Se você for sorteado(a), entraremos em contato com todas as orientações de acesso ao evento.</p>
+
+        <div class="loc">
+          <b>Onde encontrar o Grupo Asserth no evento</b>
+          São Paulo Expo — Rodada de Negócios, Espaço R.61 (próximo ao Lounge Agro)
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <img src="https://conarh.org.br/assets/conarhLogo-C3hSfKTP.webp" alt="CONARH 26 - Brasil Global">
+      <div class="loc-line">São Paulo Expo · Rodada de Negócios – Espaço R.61</div>
+    </div>
+  </div>
+
+  <script>
+    // Mesma conta Bitrix24 usada no formulário do RH Summit.
+    const webhookBase = 'https://grupoasserth.bitrix24.com.br/rest/1/ymcq9u5562s4tmam/';
+
+    document.getElementById('prospeccaoForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnEnviar');
+      btn.disabled = true;
+      btn.innerText = "ENVIANDO...";
+
+      const payload = {
+        nome: document.getElementById('name').value,
+        empresa: document.getElementById('company').value,
+        cargo: document.getElementById('position').value,
+        fone: document.getElementById('phone').value,
+        email: document.getElementById('email').value
+      };
+
+      try {
+        const respContato = await fetch(`${webhookBase}crm.contact.add.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fields: {
+              "NAME": payload.nome,
+              "POST": payload.cargo,
+              "COMPANY_TITLE": payload.empresa,
+              "PHONE": [{ "VALUE": payload.fone, "VALUE_TYPE": "WORK" }],
+              "EMAIL": [{ "VALUE": payload.email, "VALUE_TYPE": "WORK" }]
+            }
+          })
+        });
+
+        const resContato = await respContato.json();
+        const contatoId = resContato.result;
+
+        await fetch(`${webhookBase}crm.deal.add.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fields: {
+              "TITLE": `Sorteio Convite: ${payload.nome} (CONARH 2026)`,
+              "CATEGORY_ID": "94",
+              "STAGE_ID": "C94:NEW",
+              "CONTACT_ID": contatoId,
+              // Fonte "Eventos" no Bitrix (STATUS_ID 57) — confirmado pelo campo de origem do CRM.
+              // O evento específico (CONARH 2026) já fica separado no campo UF_CRM_1785260591071 abaixo.
+              "SOURCE_ID": "57",
+              "UF_CRM_1630004286": payload.cargo,
+              "UF_CRM_1785260591071": "CONARH 2026",
+              "COMMENTS": `FONTE: CONARH 2026 | Sorteio de convite - Grupo Asserth | Empresa: ${payload.empresa} | OBS: solicitar CPF do contemplado no contato pós-sorteio, para emissão do ingresso.`
+            }
+          })
+        });
+
+        document.getElementById('mainContent').style.display = 'none';
+        document.getElementById('responseMsg').style.display = 'block';
+
+      } catch (err) {
+        alert("Erro ao enviar. Tente novamente.");
+        btn.disabled = false;
+        btn.innerText = "Quero concorrer ao convite";
+      }
+    });
+  </script>
+</body>
+</html>
